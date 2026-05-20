@@ -1,0 +1,4 @@
+.footer { background: #1a0810; color: #e8e8f0; }
+.footer-link { color: #c8a0a8; text-decoration: none; }
+.footer-link:hover { color: white; }
+body.dark-theme .footer { background: #050510; }

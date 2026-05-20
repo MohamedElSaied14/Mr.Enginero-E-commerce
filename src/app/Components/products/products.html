@@ -1,0 +1,111 @@
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="container py-4" >
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" >
+
+    @for (p of filteratedList; track p.id) {
+      <div class="col" style="margin-bottom: 1rem;" >
+        <div class="flaura-card h-100"
+             [class.out-of-stock]="p.quantity === 0 && !p.isBought"
+             [class.in-cart]="p.isBought">
+
+          <!-- Image + Badges -->
+          <div class="position-relative flaura-img-wrapper" appLightBox>
+            <img [src]="p.imgUrl" [alt]="p.name" class="flaura-card-img" />
+
+            @if (p.isNew && p.quantity > 0 && !p.isBought) {
+              <span class="badge flaura-badge-new position-absolute top-0 start-0 m-2">NEW</span>
+            }
+            @if (p.quantity === 0 && !p.isBought) {
+              <span class="badge flaura-badge-sold position-absolute top-0 start-0 m-2">SOLD OUT</span>
+            }
+            @if (p.quantity === 1 && !p.isBought) {
+              <span class="badge flaura-badge-last position-absolute top-0 end-0 m-2">LAST ONE</span>
+            }
+            @if (p.isBought) {
+              <span class="badge flaura-badge-cart position-absolute top-0 start-0 m-2">
+                <i class="fa fa-check me-1"></i>IN CART ×{{ boughtQty[p.id] }}
+              </span>
+            }
+          </div>
+
+          <!-- Body -->
+          <div class="p-3 d-flex flex-column gap-2" appLightBox>
+
+            <!-- Description -->
+            <p class="flaura-description mb-0">
+              {{ expanded[p.id] ? p.description : (p.description | slice:0:40) }}
+              @if (!expanded[p.id] && p.description.length > 40) { ... }
+              @if (p.description.length > 40) {
+                <button class="btn btn-link p-0 ms-1" (click)="toggleDescription(p.id)">
+                  {{ expanded[p.id] ? 'See Less' : 'See More' }}
+                </button>
+              }
+            </p>
+
+            <h6 class="flaura-product-name mb-0">{{ p.name }}</h6>
+
+            <!-- Unit price -->
+            <p class="flaura-price mb-0">{{ p.price | calc }}</p>
+
+            <!-- ── QUANTITY STEPPER (only shown before buying) ── -->
+            @if (!p.isBought && p.quantity > 0) {
+              <div class="flaura-qty-row">
+                <button
+                  class="flaura-qty-btn"
+                  (click)="decreaseQty(p)"
+                  [disabled]="getQty(p) <= 1">−</button>
+
+                <span class="flaura-qty-value">{{ getQty(p) }}</span>
+
+                <button
+                  class="flaura-qty-btn"
+                  (click)="increaseQty(p)"
+                  [disabled]="getQty(p) >= p.quantity">+</button>
+
+                <span class="flaura-qty-stock">/ {{ p.quantity }} left</span>
+              </div>
+
+              <!-- Subtotal for selected qty -->
+              @if (getQty(p) > 1) {
+                <p class="flaura-subtotal mb-0">
+                  Subtotal: {{ p.price * getQty(p) | calc }}
+                </p>
+              }
+            }
+
+            <!-- ADD TO CART — shown when NOT in cart -->
+            @if (!p.isBought) {
+              <button
+                class="btn flaura-btn-add mt-1"
+                (click)="addToCart(p)"
+                [disabled]="p.quantity === 0">
+                <i class="fa fa-cart-arrow-down me-1"></i>
+                {{ p.quantity === 0 ? 'Out of Stock' : 'Add to Cart' }}
+              </button>
+            }
+
+            <!-- CANCEL & RETURN — shown when IS in cart -->
+            @if (p.isBought) {
+              <div class="flaura-bought-summary">
+                <span>{{ boughtQty[p.id] }} × {{ p.price | calc }}</span>
+                <span class="flaura-bought-total">= {{ p.price * boughtQty[p.id] | calc }}</span>
+              </div>
+              <button class="btn flaura-btn-cancel mt-1" (click)="cancelFromCart(p)">
+                <i class="fa fa-rotate-left me-1"></i>Cancel & Return
+              </button>
+            }
+
+            <!-- VIEW DETAILS LINK -->
+            <a class="btn flaura-btn-details mt-1" [routerLink]="['/product', p.id]">
+              <i class="fa fa-circle-info me-1"></i>View Details & Reviews
+            </a>
+
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

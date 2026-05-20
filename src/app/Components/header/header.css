@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@200;300;400&display=swap');
+
+/* ── Variables ── */
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ── Header Base ── */
+.header {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200, 170, 180, 0.2);
+  transition: box-shadow 0.4s ease, background 0.4s ease;
+}
+
+/* Scrolled state — slight shadow */
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 2px 24px rgba(160, 60, 90, 0.08);
+}
+
+/* ── Inner layout ── */
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Brand name ── */
+.brand {
+  font-family: 'Romman', serif;
+  font-size: 40px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #1a0810;
+  text-decoration: none;
+  line-height: 1;
+
+  position: relative;
+}
+
+.brand::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(to right, #c2185b, #f48fb1);
+  transition: width 0.4s ease;
+}
+
+.brand:hover::after {
+  width: 100%;
+}
+
+/* ── Desktop Navigation ── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-link {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2a0c18;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.3s ease;
+}
+
+/* Animated underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #c2185b;
+  transition: width 0.35s ease;
+}
+
+.nav-link:hover {
+  color: #c2185b;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #c2185b;
+}
+
+/* ── Right Icons ── */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2a0c18;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.25s ease, color 0.25s ease;
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: rgba(194, 24, 91, 0.06);
+  color: #c2185b;
+}
+
+/* Bag item count badge */
+.bag-count {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  background: #c2185b;
+  color: white;
+  font-family: 'Jost', sans-serif;
+  font-size: 8px;
+  font-weight: 400;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ── Hamburger (mobile only) ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #2a0c18;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+/* Animate to X when open */
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ── Mobile Menu ── */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid rgba(200, 170, 180, 0.2);
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.mobile-menu.open {
+  max-height: 300px;
+  padding: 16px 0 24px;
+}
+
+.mobile-link {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2a0c18;
+  text-decoration: none;
+  padding: 14px 40px;
+  transition: color 0.25s ease, background 0.25s ease;
+  display: block;
+}
+
+.mobile-link:hover {
+  color: #c2185b;
+  background: rgba(194, 24, 91, 0.04);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav {
+    display: none; /* hidden on mobile — hamburger takes over */
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: flex;
+  }
+
+  .header-inner {
+    padding: 0 20px;
+  }
+
+    .brand {
+      font-size: 28px;
+    }
+  }
+/* Search dropdown */
+.search-dropdown {
+  background: rgba(255,255,255,0.98);
+  border-top: 1px solid rgba(200,170,180,0.3);
+  padding: 12px 40px;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  border-bottom: 2px solid #a0394a;
+  outline: none;
+  font-size: 1rem;
+  padding: 6px 2px;
+  background: transparent;
+}
+
+.search-results {
+  background: white;
+  border: 1px solid rgba(200,170,180,0.4);
+  border-radius: 8px;
+  margin-top: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: background 0.2s;
+}
+.search-result-item:hover { background: #fdf0f3; }
+
+/* Dark header */
+.dark-header .header,
+.dark-header {
+  background: rgba(20,20,30,0.97) !important;
+}
+.dark-header .search-dropdown {
+  background: rgba(20,20,30,0.98);
+}
+.dark-header .search-input { color: white; border-bottom-color: #e8b4b8; }
+.dark-header .search-results { background: #1a1a2e; border-color: #333; }
+.dark-header .search-result-item:hover { background: #2a1a2e; }
+
+/* ── Wishlist icon in header ── */
+.wishlist-icon-btn {
+  position: relative;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+.wish-heart { font-size: 1.15rem; line-height: 1; }
+.wish-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #c0394a;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ── Deals badge dot ── */
+.nav-deals { position: relative; }
+.deals-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #ff4757;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  right: -8px;
+  animation: pulse-dot 1.5s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.6; }
+}

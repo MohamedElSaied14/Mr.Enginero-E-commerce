@@ -1,0 +1,166 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+@if (product) {
+<div class="pd-wrapper">
+
+  <!-- Back Button -->
+  <div class="pd-back">
+    <button class="pd-back-btn" (click)="goBack()">
+      <i class="fa fa-arrow-left me-2"></i>Back to Shop
+    </button>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="pd-hero">
+    <div class="pd-img-col">
+      <!-- Image Gallery API Component -->
+      <app-image-gallery [productId]="product.id"></app-image-gallery>
+
+      <!-- Badges below gallery -->
+      <div class="pd-badges-row mt-2">
+        @if (product.isNew && product.quantity > 0) {
+          <span class="pd-badge pd-badge-new">NEW</span>
+        }
+        @if (product.quantity === 0 && !product.isBought) {
+          <span class="pd-badge pd-badge-sold">SOLD OUT</span>
+        }
+        @if (product.isBought) {
+          <span class="pd-badge pd-badge-cart"><i class="fa fa-check me-1"></i>IN CART</span>
+        }
+      </div>
+    </div>
+
+    <div class="pd-info-col">
+      <p class="pd-category-label">Product Details</p>
+      <h1 class="pd-title">{{ product.name }}</h1>
+
+      <!-- Star display -->
+      <div class="pd-avg-stars">
+        @for (s of starsArray(5); track s) {
+          <i class="fa fa-star" [class.filled]="s <= averageRating" [class.half]="s - 0.5 <= averageRating && s > averageRating"></i>
+        }
+        <span class="pd-avg-label">{{ averageRating | number:'1.1-1' }} / 5 ({{ reviews.length }} reviews)</span>
+      </div>
+
+      <p class="pd-price">{{ product.price | calc }}</p>
+
+      <div class="pd-divider"></div>
+
+      <p class="pd-description">{{ product.description }}</p>
+
+      <div class="pd-stock">
+        <i class="fa fa-box me-2"></i>
+        @if (product.quantity > 0) {
+          <span class="in-stock">In Stock — {{ product.quantity }} available</span>
+        } @else if (!product.isBought) {
+          <span class="out-stock">Out of Stock</span>
+        } @else {
+          <span class="in-cart-txt">Already in your cart</span>
+        }
+      </div>
+
+      <!-- Add to Cart -->
+      @if (!product.isBought) {
+        <button class="pd-btn-add" (click)="addToCart()" [disabled]="product.quantity === 0">
+          <i class="fa fa-cart-arrow-down me-2"></i>
+          {{ product.quantity === 0 ? 'Out of Stock' : 'Add to Cart' }}
+        </button>
+      } @else {
+        <button class="pd-btn-incart" disabled>
+          <i class="fa fa-check me-2"></i>In Your Cart
+        </button>
+      }
+
+      <!-- Wishlist Toggle -->
+      <button class="pd-btn-wish mt-2" (click)="wishlist.toggle(product)"
+        [class.wishlisted]="wishlist.isWishlisted(product.id)">
+        {{ wishlist.isWishlisted(product.id) ? '❤️ Saved to Wishlist' : '♡ Save to Wishlist' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Rating Summary -->
+  <div class="pd-section">
+    <h2 class="pd-section-title">Customer Ratings</h2>
+    <div class="pd-rating-summary">
+      <div class="pd-big-score">
+        <span class="pd-big-num">{{ averageRating | number:'1.1-1' }}</span>
+        <div class="pd-big-stars">
+          @for (s of starsArray(5); track s) {
+            <i class="fa fa-star" [class.filled]="s <= averageRating"></i>
+          }
+        </div>
+        <span class="pd-total-reviews">Based on {{ reviews.length }} reviews</span>
+      </div>
+      <div class="pd-bars">
+        @for (dist of ratingDistribution; track dist.star) {
+          <div class="pd-bar-row">
+            <span class="pd-bar-label">{{ dist.star }} <i class="fa fa-star filled-sm"></i></span>
+            <div class="pd-bar-track">
+              <div class="pd-bar-fill" [style.width.%]="dist.pct"></div>
+            </div>
+            <span class="pd-bar-count">{{ dist.count }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Write a Review -->
+  <div class="pd-section">
+    <h2 class="pd-section-title">Write a Review</h2>
+
+    @if (submitted) {
+      <div class="pd-success">
+        <i class="fa fa-circle-check me-2"></i>Your review has been submitted. Thank you!
+      </div>
+    }
+
+    <div class="pd-review-form">
+      <p class="pd-rate-prompt">Your Rating</p>
+      <div class="pd-star-input" (mouseleave)="clearHover()">
+        @for (s of starsArray(5); track s) {
+          <i class="fa fa-star pd-star-pick"
+             [class.active]="s <= (hoveredStar || userRating)"
+             (mouseenter)="setHover(s)"
+             (click)="setRating(s)"></i>
+        }
+      </div>
+      <textarea
+        class="pd-textarea"
+        rows="4"
+        placeholder="Share your experience with this product..."
+        [(ngModel)]="reviewText"
+      ></textarea>
+      <button class="pd-btn-submit" (click)="submitReview()" [disabled]="userRating === 0">
+        <i class="fa fa-paper-plane me-2"></i>Submit Review
+      </button>
+    </div>
+  </div>
+
+  <!-- Reviews List -->
+  <div class="pd-section">
+    <h2 class="pd-section-title">All Reviews</h2>
+    <div class="pd-reviews-list">
+      @for (review of reviews; track review.date + review.name) {
+        <div class="pd-review-card">
+          <div class="pd-review-header">
+            <div class="pd-reviewer-avatar">{{ review.name[0] }}</div>
+            <div>
+              <p class="pd-reviewer-name">{{ review.name }}</p>
+              <p class="pd-review-date">{{ review.date }}</p>
+            </div>
+            <div class="pd-review-stars ms-auto">
+              @for (s of starsArray(5); track s) {
+                <i class="fa fa-star" [class.filled]="s <= review.rating"></i>
+              }
+            </div>
+          </div>
+          <p class="pd-review-comment">{{ review.comment }}</p>
+        </div>
+      }
+    </div>
+  </div>
+
+</div>
+}

@@ -1,0 +1,50 @@
+<!-- ══════════════════════════════════════════
+     CART SUMMARY BAR  —  Items Total: EGP
+══════════════════════════════════════════ -->
+<div class="flaura-cart-bar d-flex align-items-center justify-content-between px-4 py-2">
+
+  <!-- Left: item count -->
+  <span class="flaura-cart-label">
+    🛍 <strong>{{ cartCount }}</strong> {{ cartCount === 1 ? 'item' : 'items' }}
+  </span>
+
+  <!-- Center divider (decorative) -->
+  <span class="flaura-cart-divider d-none d-sm-inline" style="color: yellow;">thanks for buying</span>
+
+  <!-- Right: EGP total pill -->
+  <div class="flaura-total-pill" [class.has-total]="grandTotal > 0">
+    <span class="flaura-total-label">Items Total:</span>
+    <span class="flaura-total-amount">EGP {{ grandTotal.toLocaleString('en-EG', {minimumFractionDigits: 2}) }}</span>
+  </div>
+
+</div>
+
+<!-- Section Title -->
+<div class="text-center py-5">
+  <p class="flaura-section-sub">Curated For You</p>
+  <h2 class="flaura-section-title">The Collection</h2>
+  <div class="flaura-divider mx-auto"></div>
+</div>
+
+<!-- Category Filter Tabs -->
+<div class="d-flex justify-content-center flex-wrap gap-2 pb-4">
+  @for (cat of catList; track cat.id) {
+    <button
+      class="btn flaura-cat-btn"
+      [ngClass]="{'active': selectedCatId === cat.id}"
+      (click)="selectCategory(cat.id)">
+      {{ cat.name }}
+    </button>
+  }
+</div>
+
+<!-- Products Grid
+     - [recievedID]  → sends active category filter down to child
+     - (total)       → receives updated total when user buys
+     - (cancelItem)  → receives refunded price when user cancels
+-->
+<app-products
+  [recievedID]="selectedCatId"
+  (total)="receiveTotal($event)"
+  (cancelItem)="receiveCancelPrice($event)">
+</app-products>

@@ -1,0 +1,106 @@
+/* ── Cart Bar ── */
+.flaura-cart-bar {
+  background-color: #3B2F2F;
+  color: #c9b8af;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+  min-height: 44px;
+}
+
+.flaura-cart-label  { color: #c9b8af; }
+.flaura-cart-divider { color: #5a4a44; }
+.flaura-cart-total  { color: #D4AF7A; font-weight: 500; letter-spacing: 2px; }
+
+/* ── Section Header ── */
+.flaura-section-header {
+  background-color: #FDF8F5;
+}
+
+.flaura-section-sub {
+  font-size: 0.65rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #C9956C;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.flaura-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: #3B2F2F;
+  letter-spacing: 4px;
+}
+
+.flaura-divider {
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #C9956C, transparent);
+}
+
+/* ── Category Tabs ── */
+.flaura-cat-btn {
+  background-color: transparent;
+  border: 1px solid #e0cfc5;
+  color: #a89080;
+  border-radius: 0;
+  padding: 8px 22px;
+  font-size: 0.65rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.flaura-cat-btn:hover {
+  border-color: #C9956C;
+  color: #C9956C;
+}
+
+.flaura-cat-btn.active {
+  background-color: #C9956C !important;
+  border-color: #C9956C !important;
+  color: #fff !important;
+  letter-spacing: 3px;
+}
+/* ══ SAR Total Pill ══ */
+.flaura-total-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(212, 175, 122, 0.3);
+  border-radius: 2px;
+  padding: 5px 18px;
+  transition: all 0.4s ease;
+}
+
+.flaura-total-pill.has-total {
+  border-color: #D4AF7A;
+  background: rgba(212, 175, 122, 0.1);
+  box-shadow: 0 0 12px rgba(212, 175, 122, 0.2);
+}
+
+.flaura-total-label {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #9e8878;
+  font-family: 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.flaura-total-amount {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #D4AF7A;
+  letter-spacing: 1.5px;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.3s ease;
+}
+
+.flaura-total-pill.has-total .flaura-total-amount {
+  color: #e8c97e;
+}
